@@ -4,9 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { FeedbackTurnstile } from "./turnstile";
 
 const categories = ["General feedback", "Feature request", "Bug report", "Accessibility", "Other"];
-const endpoint = process.env.NEXT_PUBLIC_TEMPO_FEEDBACK_API_URL ||
-  "https://tempo-feedback-api-serverless.sourav-58b.workers.dev/api/feedback";
-const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGpBXlrZyk01Aqzt";
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
 
 type FeedbackResponse = {
   ok?: boolean;
@@ -34,6 +32,8 @@ function getSubmissionError(status: number, result: FeedbackResponse | null) {
       .filter(Boolean)
       .join(" ") || "Check your details and try again.";
   }
+
+  if (status === 413) return "Your feedback is too long. Shorten it and try again.";
 
   return "Tempo couldn’t confirm that your feedback was sent. Try again or send it by email.";
 }
@@ -64,7 +64,7 @@ export function FeedbackForm() {
     setStatus(null);
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "omit",
@@ -98,7 +98,7 @@ export function FeedbackForm() {
 
   return (
     <form className="feedback-form" method="post" onSubmit={handleSubmit} onInput={() => setStatus(null)}>
-      <fieldset className="feedback-fields" aria-label="Your feedback" disabled={sending}>
+      <fieldset className="feedback-fields" aria-label="Your feedback" disabled={sending || !siteKey}>
         <div className="form-row">
           <label htmlFor="feedback-name">
             Name
@@ -121,7 +121,11 @@ export function FeedbackForm() {
           <textarea id="feedback-message" placeholder="What would you like to tell us?" rows={5} maxLength={5000} required onInput={(event) => event.currentTarget.setCustomValidity("")} />
         </label>
       </fieldset>
-      <FeedbackTurnstile key={verificationAttempt} siteKey={siteKey} onTokenChange={setToken} />
+      {siteKey ? (
+        <FeedbackTurnstile key={verificationAttempt} siteKey={siteKey} onTokenChange={setToken} />
+      ) : (
+        <p className="form-error">Online feedback is unavailable. You can still send feedback by email.</p>
+      )}
       <button className="button button-primary" type="submit" disabled={!token || sending}>
         {sending ? "Sending…" : "Send feedback"}
       </button>

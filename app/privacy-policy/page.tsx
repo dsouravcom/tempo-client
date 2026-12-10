@@ -35,8 +35,8 @@ const sections = [
     title: "Online feedback",
     content: (
       <>
-        <p>When you submit the <Link href="/feedback">website feedback form</Link>, the service emails your name, email address, category, message, IP address, and submission time to the developer. The developer uses the submission to review your feedback and respond if needed.</p>
-        <p>Cloudflare Turnstile checks for automated activity when you open the form. The feedback service verifies the resulting token with Cloudflare and uses a hashed IP address to limit submissions to 10 per hour per IP address.</p>
+        <p>When you submit the <Link href="/feedback">website feedback form</Link>, the website relays your name, email address, category, and message to the feedback service. The service emails those details, the submission time, and the connection IP address it receives to the developer. The developer uses the submission to review your feedback and respond if needed.</p>
+        <p>Cloudflare Turnstile checks for automated activity when you open the form. The feedback service verifies the resulting token with Cloudflare and uses a hash of the connection IP address to enforce its hourly submission limit.</p>
       </>
     ),
   },

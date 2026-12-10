@@ -25,7 +25,7 @@ const sections = [
     content: (
       <>
         <p>The Android app’s feedback demo checks and clears your entries without sending a message. To contact the developer, use the <Link href="/feedback">website feedback form</Link> or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
-        <p>The website form uses Cloudflare Turnstile to prevent automated submissions and accepts up to 10 submissions per hour per IP address. If you reach the limit, the form tells you when to try again. Read the <Link href="/privacy-policy#online-feedback">Privacy policy</Link> for details about online feedback.</p>
+        <p>The website form uses Cloudflare Turnstile to prevent automated submissions. The feedback service allows up to 10 submissions per hour per connection IP address, which can be shared by visitors. If you reach the limit, the form tells you when to try again. Read the <Link href="/privacy-policy#online-feedback">Privacy policy</Link> for details about online feedback.</p>
       </>
     ),
   },
