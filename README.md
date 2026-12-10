@@ -13,7 +13,7 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Set the Android download link
 
-Set `NEXT_PUBLIC_TEMPO_DOWNLOAD_URL` to the official store or download URL in your deployment environment before building. For local development, set it in `.env.local` and restart the server. When unset, the download section displays the release status.
+Set `NEXT_PUBLIC_TEMPO_DOWNLOAD_URL` to override the download URL in your deployment environment before building. For local development, set it in `.env.local` and restart the server. When unset, it defaults to the GitHub v1.0 APK release.
 
 ## Feedback submissions
 

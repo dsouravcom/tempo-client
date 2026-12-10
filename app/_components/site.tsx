@@ -3,7 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const contactEmail = "hello@sourav.dev";
-export const downloadUrl = process.env.NEXT_PUBLIC_TEMPO_DOWNLOAD_URL;
+const defaultDownloadUrl =
+  "https://github.com/dsouravcom/tempo-client/releases/download/v1.0/app-release.apk";
+export const downloadUrl = process.env.NEXT_PUBLIC_TEMPO_DOWNLOAD_URL || defaultDownloadUrl;
 
 const iconPaths = {
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
