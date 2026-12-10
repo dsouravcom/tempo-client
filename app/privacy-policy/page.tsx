@@ -28,12 +28,17 @@ const sections = [
   {
     id: "feedback",
     title: "Feedback demo",
-    content: <p>The demo forms in the app and on the <Link href="/feedback">feedback page</Link> have fields for your name, email, category, and message. They validate your entries locally and hold them while the form is open, without sending or saving them. A successful test clears the form. Closing the page discards unfinished entries.</p>,
+    content: <p>The Android app’s demo form validates your name, email, category, and message on your device. It holds entries while the form is open, without sending or saving them. A successful test clears the form. Closing the page discards unfinished entries.</p>,
   },
   {
     id: "online-feedback",
-    title: "Planned online feedback",
-    content: <p>If online submissions become available, submitting the form will share your name, email address, category, and message with the developer to review your feedback and respond if needed. The planned form will use Cloudflare Turnstile to check for automated submissions and limit each user to 10 submissions per hour.</p>,
+    title: "Online feedback",
+    content: (
+      <>
+        <p>When you submit the <Link href="/feedback">website feedback form</Link>, the service emails your name, email address, category, message, IP address, and submission time to the developer. The developer uses the submission to review your feedback and respond if needed.</p>
+        <p>Cloudflare Turnstile checks for automated activity when you open the form. The feedback service verifies the resulting token with Cloudflare and uses a hashed IP address to limit submissions to 10 per hour per IP address.</p>
+      </>
+    ),
   },
   {
     id: "retention-and-deletion",
