@@ -1,69 +1,123 @@
 import Image from "next/image";
+import { AppIcon, DownloadLink, Icon, downloadUrl } from "./_components/site";
+
+const features = [
+  {
+    icon: "presets",
+    title: "Saved timers",
+    description: "Keep your go-to countdowns ready to start with a tap.",
+    href: "#presets",
+  },
+  {
+    icon: "expand",
+    title: "Fullscreen flip clock",
+    description: "See the time remaining from across the room.",
+    href: "#screenshots",
+  },
+  {
+    icon: "bell",
+    title: "Custom alerts",
+    description: "Pick a sound, turn on vibration, or finish quietly.",
+    href: "#alerts",
+  },
+] as const;
+
+function HeroScreens() {
+  return (
+    <div className="hero-art">
+      <div aria-hidden="true" className="dial">
+        {Array.from({ length: 60 }, (_, tick) => (
+          <i key={tick} className={tick % 5 === 0 ? "major-tick" : undefined} style={{ transform: `rotate(${tick * 6}deg)` }} />
+        ))}
+      </div>
+      <div className="phone phone-light">
+        <Image src="/tempo/timers-light.avif" width={720} height={1440} alt="Tempo’s timer list in the Porcelain light theme" unoptimized loading="eager" />
+      </div>
+      <div className="phone phone-dark">
+        <Image src="/tempo/timers-dark.avif" width={720} height={1440} alt="Tempo’s Nocturne theme, showing the Deep Dive timer and saved presets" unoptimized loading="eager" fetchPriority="high" />
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main id="main">
+      <section className="hero shell" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow"><span />Countdown timer for Android</p>
+          <h1 id="hero-title">Time, crafted<br /><em>calmly.</em></h1>
+          <p className="hero-description">Save your favorite timers and watch them count down on a fullscreen flip clock. For focus, coffee, and everything in between.</p>
+          <div className="hero-actions">
+            <DownloadLink>Get Tempo for Android</DownloadLink>
+            <a className="text-link" href="#features">Explore features <Icon name="down" /></a>
+          </div>
+          <ul className="hero-facts" aria-label="App details">
+            <li>Free</li><li>Ad-free</li><li>Works offline</li>
+          </ul>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+        <HeroScreens />
+      </section>
+
+      <section id="features" className="feature-strip shell" aria-label="Features">
+        {features.map(({ icon, title, description, href }) => (
+          <a key={title} className="feature-link" href={href}>
+            <span className="feature-icon"><Icon name={icon} /></span>
+            <span className="feature-summary"><strong>{title}</strong><span>{description}</span></span>
+            <span className="feature-arrow"><Icon name="diagonal" /></span>
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        ))}
+      </section>
+
+      <section id="screenshots" className="screenshots shell" aria-labelledby="clock-title">
+        <div className="showcase-heading">
+          <div>
+            <p className="eyebrow">Fullscreen flip clock</p>
+            <h2 id="clock-title">A clock you can<br />see at a glance.</h2>
+          </div>
+          <p>Turn your phone sideways for a wide flip clock, or keep it upright. Tap anywhere on the clock to bring the controls back.</p>
         </div>
-      </main>
-    </div>
+        <figure className="clock-figure">
+          <div className="landscape-phone">
+            <Image src="/tempo/flip-clock.avif" width={1440} height={702} alt="Fullscreen landscape flip clock counting down at 24 minutes and 57 seconds" unoptimized />
+          </div>
+          <figcaption>Tempo in landscape</figcaption>
+        </figure>
+      </section>
+
+      <div className="detail-grid shell">
+        <section id="presets" className="detail-card presets-card" aria-labelledby="presets-title">
+          <div className="detail-copy">
+            <p className="eyebrow">Saved timers</p>
+            <h2 id="presets-title">Set it once.<br />Start it anytime.</h2>
+            <p>Give each routine its own duration and alert. Touch and hold a saved timer to tweak it.</p>
+          </div>
+          <div className="detail-preview presets-preview">
+            <Image src="/tempo/saved-timers.avif" width={640} height={537} alt="Saved presets for Coffee Break, Quick Sprint, and Quiet Mind in Tempo" unoptimized />
+          </div>
+        </section>
+        <section id="alerts" className="detail-card alerts-card" aria-labelledby="alerts-title">
+          <div className="detail-copy">
+            <p className="eyebrow">Completion alerts</p>
+            <h2 id="alerts-title">A softer way<br />to say time’s up.</h2>
+            <p>Preview sounds like Glass Bells and Calm Waves, or choose vibration or silence for a quieter finish.</p>
+          </div>
+          <div className="detail-preview sound-preview">
+            <Image src="/tempo/choose-sound.avif" width={560} height={858} alt="Tempo’s sound picker, with Simple Beep, Acoustic Pluck, Calm Waves, and other sounds" unoptimized />
+          </div>
+        </section>
+      </div>
+
+      <section id="download" className="download-section shell" aria-labelledby="download-title">
+        <AppIcon size={68} />
+        <h2 id="download-title">Tempo for Android.</h2>
+        <p>Free on Android 10 and later. Your timers stay on your device.</p>
+        {downloadUrl ? (
+          <DownloadLink>Download Tempo</DownloadLink>
+        ) : (
+          <p className="download-status">Download link coming soon.</p>
+        )}
+      </section>
+    </main>
   );
 }
