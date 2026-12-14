@@ -35,7 +35,7 @@ function getSubmissionError(status: number, result: FeedbackResponse | null) {
 
   if (status === 413) return "Your feedback is too long. Shorten it and try again.";
 
-  return "Tempo couldn’t confirm that your feedback was sent. Try again or send it by email.";
+  return "We couldn’t confirm that your feedback was sent. Try again or send it by email.";
 }
 
 export function FeedbackForm() {
@@ -87,7 +87,7 @@ export function FeedbackForm() {
         setStatus({ type: "error", message: getSubmissionError(response.status, result) });
       }
     } catch {
-      setStatus({ type: "error", message: "Tempo couldn’t confirm that your feedback was sent. Check your connection or send it by email." });
+      setStatus({ type: "error", message: "We couldn’t confirm that your feedback was sent. Check your connection or send it by email." });
     } finally {
       setToken(null);
       setVerificationAttempt((attempt) => attempt + 1);

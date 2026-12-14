@@ -4,24 +4,25 @@ import { LegalPage } from "../_components/legal-page";
 import { contactEmail } from "../_components/site";
 
 export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: "How Tempo handles timer data on Android, notification permissions, and feedback on the app and website.",
+  title: { absolute: "Privacy policy · Tempodot" },
+  applicationName: "Tempodot",
+  description: "How Tempodot handles timer data on Android, notification permissions, and feedback on the app and website.",
 };
 
 const sections = [
   {
     id: "device-storage",
-    title: "What Tempo keeps on your device",
-    content: <p>Tempo stores timer names, durations, sound and vibration choices, preferences and the active or paused countdown on your device. You can leave the name blank when you create a timer and Tempo will assign a name such as Timer 1. Tempo uses these records to restore your timers and settings. It encrypts them in private app storage using a key held in Android Keystore. The records are kept outside Android’s backup area.</p>,
+    title: "What Tempodot keeps on your device",
+    content: <p>Tempodot stores timer names, durations, sound and vibration choices, preferences and the active or paused countdown on your device. You can leave the name blank when you create a timer and Tempodot will assign a name such as Timer 1. Tempodot uses these records to restore your timers and settings. It encrypts them in private app storage using a key held in Android Keystore. The records are kept outside Android’s backup area.</p>,
   },
   {
     id: "notifications",
     title: "Notifications and Android features",
     content: (
       <>
-        <p>Tempo uses Android alarms to finish a countdown in the background. At the end of the countdown, the app plays a sound or vibrates according to your choices.</p>
-        <p>On Android versions that ask for notification permission, Tempo asks once on the first launch after a fresh install. You can still use timers and stop alarms inside Tempo if you decline. With notifications allowed, you can tap Stop on the completion notification while you’re using another app. The notification may show the timer name. You can change notification access and lock-screen visibility in Android Settings.</p>
-        <p>Tempo uses vibration for touch feedback when haptic feedback is on. You can also let Tempo keep the screen awake while a fullscreen timer runs or rings.</p>
+        <p>Tempodot uses Android alarms to finish a countdown in the background. At the end of the countdown, the app plays a sound or vibrates according to your choices.</p>
+        <p>On Android versions that ask for notification permission, Tempodot asks once on the first launch after a fresh install. You can still use timers and stop alarms inside Tempodot if you decline. With notifications allowed, you can tap Stop on the completion notification while you’re using another app. The notification may show the timer name. You can change notification access and lock-screen visibility in Android Settings.</p>
+        <p>Tempodot uses vibration for touch feedback when haptic feedback is on. You can also let Tempodot keep the screen awake while a fullscreen timer runs or rings.</p>
       </>
     ),
   },
@@ -43,7 +44,7 @@ const sections = [
   {
     id: "retention-and-deletion",
     title: "Retention and deletion",
-    content: <p>Saved timers and settings stay on your device until you remove them. To delete one timer, open its options and choose Remove. To delete all Tempo data, open Android Settings, choose Apps, select Tempo, then choose Storage and Clear storage. A normal uninstall also removes Tempo’s app data. The developer has no server copy of this data.</p>,
+    content: <p>Saved timers and settings stay on your device until you remove them. To delete one timer, open its options and choose Remove. To delete all Tempodot data, open Android Settings, choose Apps, select the timer app, then choose Storage and Clear storage. A normal uninstall also removes Tempodot’s app data. The developer has no server copy of this data.</p>,
   },
   {
     id: "external-services",
@@ -53,10 +54,10 @@ const sections = [
   {
     id: "questions-and-changes",
     title: "Questions and changes",
-    content: <p>For privacy questions or requests, email Sourav Dutta at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. If Tempo changes how it handles data, the developer will update this policy and its effective date.</p>,
+    content: <p>For privacy questions or requests, email Sourav Dutta at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. If Tempodot changes how it handles data, the developer will update this policy and its effective date.</p>,
   },
 ];
 
 export default function PrivacyPolicy() {
-  return <LegalPage title="Privacy policy" intro="Tempo is an Android countdown timer developed by Sourav Dutta. The Android app works offline and has no user accounts, ads, or analytics. It sends no personal data to the developer or third parties." sections={sections} />;
+  return <LegalPage title="Privacy policy" intro="Tempodot is an Android countdown timer developed by Sourav Dutta. The Android app works offline and has no user accounts, ads, or analytics. It sends no personal data to the developer or third parties." sections={sections} />;
 }

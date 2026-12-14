@@ -5,7 +5,7 @@ import { FeedbackForm } from "./feedback-form";
 
 export const metadata: Metadata = {
   title: "Feedback",
-  description: "Send Tempo feedback to the developer about a feature, bug, or accessibility issue.",
+  description: "Send the developer feedback about a feature, bug, or accessibility issue in Tempo.",
 };
 
 export default function FeedbackPage() {

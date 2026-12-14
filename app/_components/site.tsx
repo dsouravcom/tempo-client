@@ -42,13 +42,13 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link className="brand" href="/"><AppIcon />Tempo</Link>
+        <Link className="brand" href="/"><AppIcon />Tempo.</Link>
         <nav aria-label="Main navigation" className="site-nav">
           <Link href="/#features">Features</Link>
           <Link href="/#screenshots">Screenshots</Link>
           <Link href="/feedback">Feedback</Link>
         </nav>
-        <DownloadLink className="button button-outline header-download">Get Tempo</DownloadLink>
+        <DownloadLink className="button button-outline header-download">Get Tempo.</DownloadLink>
       </div>
     </header>
   );
@@ -59,7 +59,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div className="footer-brand">
-          <Link className="brand" href="/"><AppIcon size={30} />Tempo</Link>
+          <Link className="brand" href="/"><AppIcon size={30} />Tempo.</Link>
           <p>Made by <a href="https://sourav.dev/">Sourav Dutta</a></p>
         </div>
         <nav aria-label="Footer navigation" className="footer-nav">
@@ -73,5 +73,5 @@ export function SiteFooter() {
 }
 
 export function BackHome() {
-  return <Link className="back-link" href="/"><Icon name="back" /> Back to Tempo</Link>;
+  return <Link className="back-link" href="/"><Icon name="back" /> Back to home</Link>;
 }

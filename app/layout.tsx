@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Tempo — Countdown timer for Android",
-    template: "%s · Tempo",
+    default: "Tempo. — Countdown timer for Android",
+    template: "%s · Tempo.",
   },
   description: "A free, offline countdown timer for Android with saved presets, a fullscreen flip clock, and your choice of completion alerts.",
-  applicationName: "Tempo",
+  applicationName: "Tempo.",
 };
 
 export const viewport: Viewport = { themeColor: "#f8f6ef" };

@@ -1,6 +1,6 @@
-# Tempo website
+# Tempo.
 
-The Next.js landing page for Tempo, a free Android countdown timer. The website includes a feedback form, privacy policy, and terms of use.
+The Next.js website for the free Android countdown timer Tempo. It includes a feedback form, privacy policy, and terms of use. The legal pages use the name Tempodot.
 
 ## Run locally
 
